@@ -1,0 +1,233 @@
+body {
+  font-family: "Quicksand", "Poppins", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background-color: #5CA29C;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  height: auto;
+}
+
+@media (max-width: 599px) {
+  body {
+    align-items: start;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  padding: 12px;
+  margin: 12px auto;
+  text-align: center;
+  background: #f0f0f3;
+  border-radius: 20px;
+  box-shadow:
+    10px 10px 20px rgba(0, 0, 0, 0.2),
+    -10px -10px 20px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  margin-bottom: 10px;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow:
+    6px 6px 12px #d1d9e6,
+    -6px -6px 12px #ffffff;
+}
+
+button {
+  background: #f4f4f9;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 
+    4px 4px 8px #d1d9e6,
+    -4px -4px 8px #ffffff;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #e0e5ec;
+  transform: scale(1.03);
+  transition: 0.2s ease;
+}
+
+button:active {
+  box-shadow: 
+    inset 4px 4px 8px #d1d9e6,
+    inset -4px -4px 8px #ffffff;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.module {
+  background: #f0f0f3;
+  border-radius: 12px;
+  box-shadow: 
+    8px 8px 16px #d1d9e6,
+    -8px -8px 16px #ffffff;
+  padding: 12px;
+  width: 100%;
+  min-width: 240px;
+  box-sizing: border-box;
+}
+
+#growth {
+  font-size: 32px;
+  animation: grow 1s ease-in-out;
+}
+
+@keyframes grow {
+  0% { transform: scale(0.8); }
+  100% { transform: scale(1); }
+}
+
+#challengeMode, #freeMode {
+  margin-top: 20px;
+}
+
+#stepPrompt {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+#goalEditor {
+  margin-top: 20px;
+  background: #f0f0f3;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#goalEditor input {
+  padding: 8px;
+  margin: 5px;
+  width: 80%;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.circle-btn.connected {
+  background-color: #4CAF50;
+  color: white;
+  box-shadow:
+    inset 2px 2px 4px #3e8e41,
+    inset -2px -2px 4px #5fd269;
+}
+
+.mode-switch {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto 20px auto;
+  padding-top: 10px;
+}
+
+.mode-switch button {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #f4f4f9;
+  border: none;
+  box-shadow: 
+    6px 6px 12px #d1d9e6,
+    -6px -6px 12px #ffffff;
+  font-size: 16px;
+}
+
+.mode-switch button:hover {
+  background-color: #eaeef5;
+  transform: scale(1.02);
+}
+
+@media (min-width: 600px) {
+  .dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .container {
+    max-width: 520px;
+  }
+}
+
+#popupAnimation {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 64px;
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+  z-index: 9999;
+}
+
+@keyframes popupEffect {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+}
+
+.step-indicator.active {
+  background-color: #4caf50;
+  border: 2px solid #388e3c;
+}
+
+.challenge-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.challenge-btn-group button {
+  flex: 1 1 auto;
+  min-width: 100px;
+  max-width: 140px;
+  padding: 10px 16px;
+  font-size: 15px;
+  border-radius: 8px;
+}
+
+#customProgressBarContainer {
+  width: 100%;
+  background-color: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 20px;
+  margin: 10px 0;
+}
+
+#customProgressBar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(to right, #4caf50, #81c784);
+  transition: width 0.5s ease-in-out;
+  border-radius: 10px 0 0 10px;
+}

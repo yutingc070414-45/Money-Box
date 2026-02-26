@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <title>MoneyBox Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+  .progress-step {
+    flex: 1;
+    height: 30px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+    line-height: 30px;
+    font-weight: bold;
+    color: #999;
+  }
+
+  .progress-step.active {
+    background-color: #4caf50;
+    color: white;
+    border: 1px solid #388e3c;
+  }
+
+  #customProgressBarContainer {
+    width: 100%;
+    height: 10px;
+    background-color: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0 10px 0;
+  }
+
+  #customProgressBar {
+    height: 100%;
+    width: 0%;
+    background-color: transparent !important;
+    transition: width 0.5s ease;
+  }
+
+  .step-indicator {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ccc;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+
+  .step-indicator.active {
+    background-color: #ff9800;
+  }
+
+  .step-indicator.completed {
+    background-color: #4caf50;
+  }
+  .challenge-btn-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .challenge-btn-group button {
+  flex: 1 1 0;
+  min-width: 100px;
+  max-width: 140px;
+  padding: 10px 12px;
+  font-size: 15px;
+  border-radius: 8px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-row" style="display: flex; justify-content: center; align-items: center; gap: 10px;">
+      <h1 style="margin: 0;">MoneyBox Tracker</h1>
+      <button id="connectBtn" class="circle-btn" title="Connect to Arduino via Serial">⭘</button>
+    </div>
+    
+    <p id="inputSource">Last Input: None</p>
+
+    <!-- Mode switch buttons -->
+    <div class="mode-switch">
+      <button onclick="switchMode('challenge')" title="Follow a guided saving plan">Challenge Mode</button>
+      <button onclick="switchMode('free')" title="Input any amount you want to save">Free Mode</button>
+    </div>
+
+    <!-- Challenge Mode section -->
+    <div id="challengeMode" style="display: none;">
+      <p id="stepPrompt">💡 Current Stage: Please insert 10 PLN</p>
+      <div class="challenge-btn-group">
+        <button onclick="sendAmount(10)" title="Save 10 PLN to your goal">Insert 10 PLN</button>
+        <button onclick="sendAmount(20)" title="Save 20 PLN to your goal">Insert 20 PLN</button>
+        <button onclick="sendAmount(50)" title="Save 50 PLN to your goal">Insert 50 PLN</button>
+        <button onclick="openSequenceEditor()">Edit Sequence</button>
+      </div>
+    </div>
+
+    <!-- Free Mode section -->
+    <div id="freeMode" style="display: none;">
+      <input type="number" id="freeInput" placeholder="Enter amount" />
+      <button onclick="sendFree()" title="Save a custom amount">Insert</button>
+    </div>
+
+    <div id="customProgressBarContainer">
+      <div id="customProgressBar"></div>
+    </div>
+    <!-- Dashboard displaying stats -->
+    <div class="dashboard">
+      <div class="module">
+        <h2>Progress</h2>
+        <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px;">
+          <div id="step1" class="step-indicator">1</div>
+          <div id="step2" class="step-indicator">2</div>
+          <div id="step3" class="step-indicator">3</div>
+        </div>
+      </div>
+      <div class="module">
+        <h2>Rounds Completed</h2>
+        <p id="roundCount">0</p>
+      </div>
+      <div class="module">
+        <h2>Total Saved</h2>
+        <p id="balance">Loading...</p>
+      </div>
+      <div class="module">
+        <h2 id="goalTitle">Saving Goal</h2>
+        <p id="goalProgress">Loading...</p>
+        <button onclick="openGoalEditor()" title="Change your saving goal name or value">Edit Goal</button>
+      </div>
+      <div class="module">
+        <h2>Achievements</h2>
+        <p id="medals"></p>
+        <p id="medalCount">Medals: 0</p>
+      </div>
+      <div class="module">
+        <h2>Tree Growth</h2>
+        <div id="growth"></div>
+        <p id="growthCount">Growths: 0</p>
+      </div>
+    </div>
+
+    <div id="goalEditor" style="display:none; margin-top: 20px;">
+      <h3>Edit Goal</h3>
+      <label for="goalNameInput">Goal Name:</label>
+      <input type="text" id="goalNameInput" placeholder="Enter goal name" />
+      <br />
+      <label for="goalValueInput">Goal Value (PLN):</label>
+      <input type="number" id="goalValueInput" placeholder="Enter goal value" />
+      <br />
+      <button onclick="saveGoal()" title="Save your updated goal">Save</button>
+      <button onclick="document.getElementById('goalEditor').style.display='none'" title="Cancel and close editor">Cancel</button>
+    </div>
+
+    <div id="sequenceEditor" style="display:none; margin-top: 20px;">
+      <h3>Edit Challenge Sequence</h3>
+      <label>Stage 1:</label><input type="number" id="stage1" placeholder="e.g. 10" /><br/>
+      <label>Stage 2:</label><input type="number" id="stage2" placeholder="e.g. 20" /><br/>
+      <label>Stage 3:</label><input type="number" id="stage3" placeholder="e.g. 50" /><br/>
+      <button onclick="saveSequence()">Save Sequence</button>
+      <button onclick="document.getElementById('sequenceEditor').style.display='none'">Cancel</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <div id="popupAnimation"></div>
+</body>
+</html>
